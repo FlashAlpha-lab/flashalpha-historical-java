@@ -13,7 +13,7 @@ analytics platform. The **Historical** API replays the same analytics
 that the live API exposes — for any timestamp in coverage. Same
 response shapes, same field names, same semantics.
 
-Interactive playground (live + historical): https://lab.flashalpha.com/swagger.
+Interactive playground: https://flashalpha.com/docs/historical-playground
 
 ## What this SDK provides
 
@@ -87,4 +87,4 @@ All accept an `at` parameter alongside the live signature.
   historical host once your account is on Alpha+.
 
 Sign up at https://flashalpha.com. Playground:
-https://lab.flashalpha.com/swagger.
+https://flashalpha.com/docs/historical-playground
