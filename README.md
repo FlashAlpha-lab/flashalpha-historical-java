@@ -35,8 +35,8 @@ System.out.println(snap.get("regime").getAsString());
 // → "negative_gamma"
 ```
 
-`at` accepts strings, `LocalDateTime`, or `LocalDate` (date-only defaults to
-16:00 ET on the API side).
+`at` accepts strings, `LocalDateTime`, or `LocalDate`. A date-only `at` resolves
+to the session close: 15:55 ET for exposure endpoints such as `gex`.
 
 ### Sample response
 
@@ -52,7 +52,7 @@ JsonObject gex = hx.gex("AAPL", "2026-03-20T11:30:00", "2026-03-27", null);
 {
   "symbol": "AAPL",
   "underlying_price": 250.0,
-  "as_of": "2026-03-20T15:30:00Z",
+  "as_of": "2026-03-20T11:30:00",
   "gamma_flip": 246.5,
   "gamma_flip_status": "available",
   "net_gex": 412500000,
