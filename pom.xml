@@ -18,7 +18,7 @@
         Replay the sell-window sell-or-skip call for any session since 2018.
         Supports Java 11+.
     </description>
-    <url>https://historical.flashalpha.com</url>
+    <url>https://flashalpha.com/docs/historical-api</url>
 
     <licenses>
         <license>
