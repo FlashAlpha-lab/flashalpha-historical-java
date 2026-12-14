@@ -208,6 +208,6 @@ known level forward.
 ## Related
 
 - Live SDK: `flashalpha` artifact, `flashalpha-java` repo.
-- Playground: https://lab.flashalpha.com/swagger
+- Playground: https://flashalpha.com/docs/historical-playground
 - Sign up: https://flashalpha.com
 - Source: https://github.com/FlashAlpha-lab/flashalpha-historical-java

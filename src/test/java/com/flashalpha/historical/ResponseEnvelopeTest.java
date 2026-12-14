@@ -25,12 +25,12 @@ public class ResponseEnvelopeTest {
             + "\"net_gex\":1234.5,"
             + "\"endpoint_version\":\"2026.08.25\","
             + "\"data_as_of\":{"
-            + "\"node\":\"f3\",\"equity_feed\":null,\"equity_options_feed\":null,"
+            + "\"node\":\"replay-1\",\"equity_feed\":null,\"equity_options_feed\":null,"
             + "\"index_feed\":null,\"index_options_feed\":null,\"futures_feed\":null,"
             + "\"futures_options_feed\":null,\"flow_feed\":null,\"oi_feed\":null,"
             + "\"macro_feed\":null},"
             + "\"archive_as_of\":{"
-            + "\"node\":\"f3\","
+            + "\"node\":\"replay-1\","
             + "\"equity_feed\":\"2024-03-15T14:29:59.500Z\","
             + "\"equity_options_feed\":\"2024-03-15T14:29:58.100Z\","
             + "\"index_feed\":null,\"index_options_feed\":null,\"futures_feed\":null,"
@@ -47,7 +47,7 @@ public class ResponseEnvelopeTest {
 
         assertEquals("2026.08.25", gex.endpointVersion);
         assertNotNull("archive_as_of did not bind through the base class", gex.archiveAsOf);
-        assertEquals("f3", gex.archiveAsOf.node);
+        assertEquals("replay-1", gex.archiveAsOf.node);
         assertEquals("2024-03-15T14:29:58.100Z", gex.archiveAsOf.equityOptionsFeed);
     }
 
