@@ -1,7 +1,7 @@
 # FlashAlpha Historical Java SDK
 
 > Java client for the FlashAlpha Historical API — point-in-time replay
-> of every live FlashAlpha analytics endpoint. Ask what GEX, gamma
+> of the live FlashAlpha analytics endpoints. Ask what GEX, gamma
 > flip, VRP, narrative, max pain, exposure levels, or the full stock
 > summary looked like at any minute back to **2017-01-03**, in the
 > exact same response shape as the live API.
@@ -83,7 +83,7 @@ All accept an `at` parameter alongside the live signature.
 ## Tier (summary)
 
 - **Alpha plan** is required for every historical endpoint. The same
-  `X-Api-Key` you use against `api.flashalpha.com` works against the
+  `X-Api-Key` you use against `lab.flashalpha.com` works against the
   historical host once your account is on Alpha+.
 
 Sign up at https://flashalpha.com. Playground:
