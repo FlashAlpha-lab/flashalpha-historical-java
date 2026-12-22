@@ -5,8 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 /**
- * Typed response for {@code GET /v1/exposure/strike-dependency/{symbol}?at=...} (Alpha+, SPY
- * and QQQ).
+ * Typed response for {@code GET /v1/exposure/strike-dependency/{symbol}?at=...} (Growth+, SPY
+ * and QQQ; Growth: the last 12 months, Alpha: the full archive).
  *
  * <p>Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the
  * level depend on a single maturity? It reports concentration at that strike, not a

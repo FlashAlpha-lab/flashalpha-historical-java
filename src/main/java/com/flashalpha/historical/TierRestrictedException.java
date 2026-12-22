@@ -2,7 +2,11 @@ package com.flashalpha.historical;
 
 import com.google.gson.JsonObject;
 
-/** HTTP 403 — user tier below Alpha (every Historical endpoint requires Alpha+). */
+/**
+ * HTTP 403. The Historical API needs Growth or higher. Growth covers the last 12 months (an
+ * older date returns {@code required_plan: "Alpha"} with {@code earliest_date}); Alpha covers
+ * the full archive and the Alpha-only endpoints.
+ */
 public class TierRestrictedException extends FlashAlphaHistoricalException {
     private final String currentPlan;
     private final String requiredPlan;

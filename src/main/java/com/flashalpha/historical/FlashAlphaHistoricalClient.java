@@ -531,8 +531,8 @@ public class FlashAlphaHistoricalClient {
      *
      * <p>Replays the same calculation at {@code at}. A date-only {@code at} uses 15:55 ET.
      * Results are model reconstructions from archived quotes; original publication and OI
-     * revision times are unverified. Requires Alpha or higher. Other symbols return 422
-     * {@code unsupported_symbol}.
+     * revision times are unverified. Requires Growth or higher (Growth: the last 12 months;
+     * Alpha: the full archive). Other symbols return 422 {@code unsupported_symbol}.
      *
      * @param symbol {@code SPY} or {@code QQQ}.
      * @param at     ET wall-clock minute string, e.g. {@code "2026-10-09T15:55:00"}.
@@ -577,8 +577,8 @@ public class FlashAlphaHistoricalClient {
      *
      * <p>Replays the same calculation at {@code at}. A date-only {@code at} uses 15:55 ET.
      * Results are model reconstructions from archived quotes; original publication and OI
-     * revision times are unverified. Requires Alpha or higher. Other symbols return 422
-     * {@code unsupported_symbol}.
+     * revision times are unverified. Requires Growth or higher (Growth: the last 12 months;
+     * Alpha: the full archive). Other symbols return 422 {@code unsupported_symbol}.
      *
      * @param symbol {@code SPY} or {@code QQQ}.
      * @param at     ET wall-clock minute string, e.g. {@code "2026-10-09T15:55:00"}.
@@ -724,7 +724,8 @@ public class FlashAlphaHistoricalClient {
      * {@code <session>T09:35:00} returns the backtest's entry strikes. The session switches
      * at the close: a date-only {@code at} reads 16:00 ET and returns the answer for the
      * next session. SPY, QQQ and IWM; any other symbol returns every window as
-     * {@code unavailable}. Requires Alpha+.
+     * {@code unavailable}. Requires Growth+ (Growth: the last 12 months; Alpha: any
+     * session since 2018).
      */
     public JsonObject sellWindow(String symbol, String at) {
         return get("/v1/strategies/sell-window/" + seg(symbol), atMap(at));

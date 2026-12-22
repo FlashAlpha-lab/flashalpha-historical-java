@@ -5,8 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 /**
- * Typed response for {@code GET /v1/exposure/expiry-impact/{symbol}?at=...} (Alpha+, SPY and
- * QQQ).
+ * Typed response for {@code GET /v1/exposure/expiry-impact/{symbol}?at=...} (Growth+, SPY and
+ * QQQ; Growth: the last 12 months, Alpha: the full archive).
  *
  * <p>Compares the current SPY or QQQ gamma distribution with the same captured inputs after
  * excluding one expiry. Spot, Greeks and open interest are held fixed, so this measures how

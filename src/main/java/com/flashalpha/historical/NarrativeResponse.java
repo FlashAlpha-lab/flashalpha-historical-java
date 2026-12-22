@@ -5,7 +5,8 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 /**
- * Typed response model for {@code GET /v1/exposure/narrative/{symbol}?at=...} (Alpha+).
+ * Typed response model for {@code GET /v1/exposure/narrative/{symbol}?at=...} (Growth+;
+ * Growth: the last 12 months, Alpha: the full archive).
  *
  * <p>Point-in-time replay of FlashAlpha's <b>LLM-friendly verbal
  * output</b>. Every string in {@link #narrative} is the historical,
