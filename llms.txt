@@ -87,7 +87,7 @@ All accept an `at` parameter alongside the live signature.
   2017-01-03 and the Alpha-only endpoints (VRP, advanced volatility). The same
   `X-Api-Key` you use against `lab.flashalpha.com` works against the
   historical host.
-- Historical requests do not count toward the daily limit. Up to 4 run at
+- Historical requests count toward the same daily limit. Up to 4 run at
   once per account; more return HTTP 429 `concurrency_limit`.
 
 Sign up at https://flashalpha.com. Playground:
