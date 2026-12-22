@@ -33,7 +33,7 @@ Interactive playground: https://flashalpha.com/docs/historical-playground
   `InsufficientDataException`, `RateLimitException`,
   `ServerException`, `FlashAlphaHistoricalException`.
 
-## sell-window replay (Alpha+)
+## sell-window replay (Growth+)
 
 `hx.sellWindowTyped(symbol, "<session>T09:35:00")` calls `GET /v1/strategies/sell-window/{symbol}?at=...`. It replays the answer to "should you sell options today?" for SPY, QQQ and IWM on any session since 2018, with sell, skip or unavailable per listed expiry and the trades to place, strikes included. `at=<session>T09:35:00` returns the backtest's entry strikes. Own response shape (`SellWindowResponse`), not the strategy decision envelope. More than 5 million backtests led to this endpoint.
 
@@ -72,8 +72,8 @@ All accept an `at` parameter alongside the live signature.
 - `/v1/exposure/zero-dte/{symbol}` — same-day-expiration deep dive
   at `at`.
 - `/v1/exposure/narrative/{symbol}` — verbal output at `at`.
-- `/v1/exposure/expiry-impact/{symbol}` (`expiryImpactTyped`): Compares the current SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry, replayed at `at`. Requires Alpha or higher.
-- `/v1/exposure/strike-dependency/{symbol}` (`strikeDependencyTyped`): Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single maturity? Replayed at `at`. Requires Alpha or higher.
+- `/v1/exposure/expiry-impact/{symbol}` (`expiryImpactTyped`): Compares the current SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry, replayed at `at`. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
+- `/v1/exposure/strike-dependency/{symbol}` (`strikeDependencyTyped`): Attributes the gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single maturity? Replayed at `at`. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
 - `/v1/maxpain/{symbol}` — max pain + pin probability at `at`.
 - `/v1/vrp/{symbol}` — variance risk premium at `at`.
 - `/v1/stock/{symbol}/summary` — full one-shot dashboard at `at`.
@@ -82,9 +82,13 @@ All accept an `at` parameter alongside the live signature.
 
 ## Tier (summary)
 
-- **Alpha plan** is required for every historical endpoint. The same
+- **Growth plan or higher** is required. Growth covers the last 12 months on
+  the endpoints the Growth plan has live; Alpha covers the full archive since
+  2017-01-03 and the Alpha-only endpoints (VRP, advanced volatility). The same
   `X-Api-Key` you use against `lab.flashalpha.com` works against the
-  historical host once your account is on Alpha+.
+  historical host.
+- Historical requests do not count toward the daily limit. Up to 4 run at
+  once per account; more return HTTP 429 `concurrency_limit`.
 
 Sign up at https://flashalpha.com. Playground:
 https://flashalpha.com/docs/historical-playground

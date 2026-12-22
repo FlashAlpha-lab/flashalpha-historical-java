@@ -8,7 +8,8 @@ in the same response shape as the live API.
 > **Point-in-time replay since 2017.** Backtest dealer positioning (GEX, VRP,
 > vanna/charm, max pain) at any minute since 2017-01-03, then trade the same
 > endpoints live. No look-ahead, no training-serving skew. The Historical API
-> is an **Alpha tier** capability.
+> starts at the **Growth tier** (the last 12 months); the **Alpha tier** covers
+> the full archive since 2017.
 
 ```xml
 <dependency>
@@ -18,8 +19,10 @@ in the same response shape as the live API.
 </dependency>
 ```
 
-Java 11+. Same `X-Api-Key` you use for `lab.flashalpha.com` — Alpha plan or
-higher on every endpoint.
+Java 11+. Same `X-Api-Key` you use for `lab.flashalpha.com`. Growth plan or
+higher: Growth covers the last 12 months on the endpoints the Growth plan has
+live; Alpha covers the full archive and the Alpha-only endpoints (VRP, advanced
+volatility).
 
 ## Quickstart
 
@@ -128,7 +131,7 @@ From the live launch on, the action and trades match what the live endpoint answ
 
 Cut the risk or earn more. Keep your trade size and the deepest drawdown falls 73%. Or size up about 3.8 times, until the deepest drawdown matches, and you earn 53% more. These are two separate choices, not one result.
 
-**Plans:** Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher. For live answers, use [flashalpha-java](https://github.com/FlashAlpha-lab/flashalpha-java).
+**Plans:** Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive. For live answers, use [flashalpha-java](https://github.com/FlashAlpha-lab/flashalpha-java).
 
 **Read more:** [API docs](https://flashalpha.com/docs/historical-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-java&utm_content=sell-window) | [trading guide](https://flashalpha.com/articles/complete-guide-trading-sell-window-spy-qqq-iwm?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-java&utm_content=sell-window) | [every backtested trade](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-java&utm_content=sell-window) | [sell-window in depth](https://github.com/FlashAlpha-lab/flashalpha-historical-java/blob/main/docs/sell-window.md) | [plans](https://flashalpha.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-java&utm_content=sell-window) | [live forward test on Discord](https://discord.gg/UtH22J8df2)
 
@@ -137,7 +140,7 @@ Cut the risk or earn more. Keep your trade size and the deepest drawdown falls 7
 ## Expiry impact and strike dependency replay (SPY, QQQ)
 
 Replay either calculation at any minute with `at`. A date-only `at` uses 15:55 ET.
-Results are model reconstructions from archived quotes. Requires Alpha or higher.
+Results are model reconstructions from archived quotes. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
 
 ```java
 FlashAlphaHistoricalClient hx = new FlashAlphaHistoricalClient(System.getenv("FLASHALPHA_API_KEY"));
@@ -277,7 +280,7 @@ for (Replay.Step s : steps) {
 |---|---|
 | `FlashAlphaHistoricalException` | base |
 | `AuthenticationException` | 401 |
-| `TierRestrictedException` | 403 — needs Alpha plan |
+| `TierRestrictedException` | 403 — plan too low, or a date older than 12 months on Growth |
 | `InvalidAtException` | 400 — bad `at` format |
 | `NoDataException` | 404 — outside coverage / inside gap |
 | `SymbolNotFoundException` | 404 — symbol not at this `at` |
@@ -292,8 +295,9 @@ MIT
 
 ## Get access
 
-The Historical API requires the **Alpha tier ($1,499/mo)**. It replays GEX, VRP and
-aggregate vanna and charm exposure at any minute, with SPY from 2017-01-03.
+The Historical API starts at the **Growth tier ($299/mo)**, which replays GEX and
+aggregate vanna and charm exposure at any minute in the last 12 months. The
+**Alpha tier ($1,499/mo)** adds VRP and the full archive, with SPY from 2017-01-03.
 
 Quant teams, prop desks, and vol funds:
 **[flashalpha.com/for-quant-teams](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-java)**
